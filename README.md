@@ -3,10 +3,12 @@
 This is a project I made using Claude Code. This provides a ToDo List for the Meta Ray-Ban display glasses. 
 
 This ToDo List web app contains the following features:
+- Can be hosted locally with a Portainer Stack or using GitHub Pages.
+- Cloudflare tunnel support
+- Secure access using a special key (alphanumberic only, case sensative)
 
--Can be hosted locally with a Portainer Stack or using GitHub Pages.
--Cloudflare tunnel support
--Secure access using a special key (alphanumberic only, case sensative)
+
+## Important Files
 - `index.html` – glasses app (lists → tasks, switches, voice/handwriting entry, Help).
 - `manage.html` – phone/computer page (add, tick, delete, ← → arrows, Help).
 - `worker/worker.js` – Cloudflare Worker that stores your lists, keyed by your access key.
