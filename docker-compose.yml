@@ -1,0 +1,23 @@
+# Portainer: Stacks -> Add stack -> Repository (build from your Git repo), or Web editor if you pushed an image.
+services:
+  todo:
+    build: .
+    # image: ghcr.io/YOURUSER/todo-glasses:latest   # use this instead of build if you push an image
+    restart: unless-stopped
+    environment:
+      # Optional: only these keys may store data (comma-separated, 20-35 letters/digits each)
+      ALLOWED_KEYS: ${ALLOWED_KEYS:-}
+    volumes:
+      - todo-data:/data
+    expose: ["8080"]
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN}   # set in Portainer's stack environment variables
+    depends_on: [todo]
+
+volumes:
+  todo-data:

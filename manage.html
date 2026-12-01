@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Manage your glasses to-do lists from a phone or computer." />
+    <link rel="icon" href="data:," />
+    <title>Manage To-Do Lists</title>
+    <link rel="stylesheet" href="/manage/manage.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <button id="back" aria-label="Back" title="Back">&larr;</button>
+      <button id="fwd" aria-label="Forward" title="Forward">&rarr;</button>
+      <a class="title" href="#/">To-Do Lists</a>
+      <a class="pill" href="#/help">Help</a>
+      <a class="pill" href="#/sync">Sync</a>
+    </header>
+    <main id="view"></main>
+    <script type="module" src="/manage/manage.ts"></script>
+  </body>
+</html>
