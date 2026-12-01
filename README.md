@@ -1,18 +1,27 @@
 # To-Do Lists for Meta Ray-Ban Display
 
+This is a project I made using Claude Code. This provides a ToDo List for the Meta Ray-Ban display glasses. 
+
+This ToDo List web app contains the following features:
+
+-Can be hosted locally with a Portainer Stack or using GitHub Pages.
+-Cloudflare tunnel support
+-Secure access using a special key (alphanumberic only, case sensative)
 - `index.html` – glasses app (lists → tasks, switches, voice/handwriting entry, Help).
 - `manage.html` – phone/computer page (add, tick, delete, ← → arrows, Help).
 - `worker/worker.js` – Cloudflare Worker that stores your lists, keyed by your access key.
 
+
 ## Your access key
 Pick 20–35 letters/digits (case-sensitive), e.g. `fghrd543gbnFHBF34df7Qa`. Open the app once with it on the address:
 
-    https://scott.github.io/mylist/?key=YOURKEY
-    https://scott.github.io/mylist/manage.html?key=YOURKEY
+    https://{yourgithubname}.github.io/mylist/?key=YOURKEY
+    https://{yourgithubname}.github.io/mylist/manage.html?key=YOURKEY
 
 (`/key/YOURKEY` and `?=YOURKEY` also work.) It is saved on that device and removed from the address bar.
 Without a key the app shows a locked screen. The key is also the name your data is stored under on the
 Worker, so no one can read your list without it. Treat the address like a password.
+
 
 ## Host on GitHub Pages
 1. Create the repo, push this folder to `main`.
@@ -37,3 +46,11 @@ service-token-only policy on the whole hostname. Either leave the hostname publi
 or use a normal Access policy for people and add a **Bypass**/Service Auth rule for `/api/*` only. If the API sits
 behind a service-token policy, enter the client ID/secret under Sync; the app sends them as
 `CF-Access-Client-Id/Secret` headers (enable "Bypass OPTIONS requests to origin" in the Access app's CORS settings).
+
+
+# License for use/distribution
+You are free to use my code here for your own so long as you adhere to these conditions:
+- You will not paywall this code or access to the code (whether you host the code, completed project, public project or distribute the code). 
+- You must also include that I created this web app and provide a link to this repository.
+- You shall not attempt to pass it off as your own work. 
+- You may make alterations to the code for your own use requirements, but the above requirements are still mandatory.
