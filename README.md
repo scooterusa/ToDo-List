@@ -6,6 +6,8 @@ This ToDo List web app contains the following features:
 - Can be hosted locally with a Portainer Stack or using GitHub Pages.
 - Cloudflare tunnel support
 - Secure access using a special key (alphanumberic only, case sensative)
+- Catagory with list creation.. Add a catagory, and then add todo items for that catagory
+- Access your lists with your computer or mobile phone browser as well as your meta ray-ban display glasses
 
 
 ## Important Files
