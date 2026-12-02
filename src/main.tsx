@@ -1,11 +1,9 @@
 import {StrictMode} from 'react';
 import {App} from '@wearables-ui-toolkit/mrbd';
 import {ReactRouterNavigationProvider, ReactRouterPageTransition} from '@wearables-ui-toolkit/mrbd/react-router';
-import {useEffect} from 'react';
 import {createRoot} from 'react-dom/client';
 import {BrowserRouter, Route, Routes} from 'react-router-dom';
 import {initStore} from './core';
-import {installPinchScroll} from './gesture';
 import {useSnap} from './hooks';
 import {AddCategoryPage, AddItemPage} from './pages/AddPages';
 import {CategoryPage} from './pages/CategoryPage';
@@ -20,7 +18,6 @@ initStore();
 
 function Root() {
   const {key} = useSnap();
-  useEffect(() => installPinchScroll(), []);
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <ReactRouterNavigationProvider>

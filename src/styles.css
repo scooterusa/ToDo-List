@@ -13,7 +13,6 @@ body,
 
 body {
   overflow: hidden;
-  touch-action: none; /* lets the pinch-and-rotate drag reach the app */
 }
 
 * {
