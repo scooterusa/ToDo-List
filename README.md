@@ -9,6 +9,8 @@ This ToDo List web app contains the following features:
 - Catagory with list creation.. Add a catagory, and then add todo items for that catagory
 - Access your lists with your computer or mobile phone browser as well as your meta ray-ban display glasses
 
+**This project is unofficial and not affiliated with Meta or Ray-Ban**
+
 
 ## Important Files
 - `index.html` – glasses app (lists → tasks, switches, voice/handwriting entry, Help).
