@@ -21,6 +21,7 @@ export function HelpPage() {
     <DockedPage header="Help" actions={[
         {title: 'Reverse scroll', onClick: () => Toast.show(toggleReversed() ? 'Scroll reversed' : 'Scroll normal')},
         {title: 'Sync', onClick: () => navigate('/sync')},
+        {title: 'Gesture test', onClick: () => navigate('/gesture-test')},
       ]}>
       <ScrollView insetForHeader tabIndex={0} ariaLabel="Help">
         <Panel width="100%">

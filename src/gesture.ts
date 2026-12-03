@@ -1,6 +1,7 @@
 // Pinch-and-rotate (a continuous drag on the glasses) moves focus up/down through the rows,
 // exactly like pressing the D-pad. Rotating the wrist left = down, right = up (reversible).
 const STEP_PX = 40; // drag distance per row
+const WHEEL_PX = 60; // wheel distance per row, in case the twist arrives as scroll-wheel input
 const START_PX = 12; // a pinch with less movement than this is a plain select, never a drag
 const REV_KEY = 'todo.scrollrev.v1';
 
@@ -101,6 +102,21 @@ export function installPinchScroll(): () => void {
       moved = true;
     }
   };
+  let wheelAcc = 0;
+  const wheel = (e: WheelEvent) => {
+    e.preventDefault();
+    let delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? -e.deltaX : e.deltaY;
+    if (isReversed()) delta = -delta;
+    wheelAcc += delta;
+    while (wheelAcc >= WHEEL_PX) {
+      press('ArrowDown');
+      wheelAcc -= WHEEL_PX;
+    }
+    while (wheelAcc <= -WHEEL_PX) {
+      press('ArrowUp');
+      wheelAcc += WHEEL_PX;
+    }
+  };
   const swallow = (e: MouseEvent) => {
     if (performance.now() < swallowUntil) {
       e.stopPropagation();
@@ -114,6 +130,7 @@ export function installPinchScroll(): () => void {
   document.addEventListener('pointerup', reset);
   document.addEventListener('pointercancel', reset);
   document.addEventListener('click', swallow, true);
+  document.addEventListener('wheel', wheel, {passive: false});
   document.addEventListener('visibilitychange', hide);
   return () => {
     queue = [];
@@ -124,6 +141,7 @@ export function installPinchScroll(): () => void {
     document.removeEventListener('pointerup', reset);
     document.removeEventListener('pointercancel', reset);
     document.removeEventListener('click', swallow, true);
+    document.removeEventListener('wheel', wheel);
     document.removeEventListener('visibilitychange', hide);
   };
 }

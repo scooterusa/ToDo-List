@@ -10,6 +10,7 @@ import {useSnap} from './hooks';
 import {AddCategoryPage, AddItemPage} from './pages/AddPages';
 import {CategoryPage} from './pages/CategoryPage';
 import {DeleteCategoriesPage, DeleteItemsPage} from './pages/DeletePages';
+import {GestureTestPage} from './pages/GestureTestPage';
 import {HelpPage} from './pages/HelpPage';
 import {HomePage} from './pages/HomePage';
 import {LockedPage} from './pages/LockedPage';
@@ -36,6 +37,7 @@ function Root() {
                 <Route path="/delete" element={<DeleteCategoriesPage />} />
                 <Route path="/help" element={<HelpPage />} />
                 <Route path="/sync" element={<SyncPage />} />
+                <Route path="/gesture-test" element={<GestureTestPage />} />
                 <Route path="/c/:cid" element={<CategoryPage />} />
                 <Route path="/c/:cid/add" element={<AddItemPage />} />
                 <Route path="/c/:cid/delete" element={<DeleteItemsPage />} />
