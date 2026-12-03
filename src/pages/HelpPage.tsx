@@ -1,10 +1,11 @@
-import {Panel, ScrollView, TextColor, TextStyle, TextView} from '@wearables-ui-toolkit/mrbd';
+import {Panel, ScrollView, TextColor, TextStyle, TextView, Toast} from '@wearables-ui-toolkit/mrbd';
 import {useNavigate} from 'react-router-dom';
+import {toggleReversed} from '../gesture';
 import {DockedPage} from './Shared';
 
 const SECTIONS: [string, string][] = [
   ['SELECT', 'Quickly pinch your index finger and thumb together to choose whatever is in focus.'],
-  ['SCROLL', 'Pinch and hold, then rotate your wrist to move up and down through a long list.'],
+  ['SCROLL', 'Pinch and hold, then rotate your wrist left to move down the rows and right to move up. If it goes the wrong way, pick Reverse scroll below.'],
   ['LISTS', 'The home screen shows your lists, such as Home Work or Yard Work. Pick one to open its tasks.'],
   ['DONE', 'Turn a task’s switch on to mark it complete. Turn it off to reopen it.'],
   ['ADD', 'Pick Add list or Add task, then pick the text field. Dictate by voice, handwrite, or type, then pick the add button.'],
@@ -17,7 +18,10 @@ const SECTIONS: [string, string][] = [
 export function HelpPage() {
   const navigate = useNavigate();
   return (
-    <DockedPage header="Help" actions={[{title: 'Sync', onClick: () => navigate('/sync')}]}>
+    <DockedPage header="Help" actions={[
+        {title: 'Reverse scroll', onClick: () => Toast.show(toggleReversed() ? 'Scroll reversed' : 'Scroll normal')},
+        {title: 'Sync', onClick: () => navigate('/sync')},
+      ]}>
       <ScrollView insetForHeader tabIndex={0} ariaLabel="Help">
         <Panel width="100%">
           <div className="content-inset">
