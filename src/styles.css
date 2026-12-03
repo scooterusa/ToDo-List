@@ -15,15 +15,6 @@ body {
   overflow: hidden;
 }
 
-/* touch-action does not inherit past scroll containers, so claim the drag on every element;
-   otherwise the system may take a pinch-and-rotate for volume. */
-*,
-*::before,
-*::after {
-  touch-action: none;
-  overscroll-behavior: none;
-}
-
 * {
   box-sizing: border-box;
 }
